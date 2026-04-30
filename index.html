@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escondido Tech Team | Professional Tech Solutions</title>
+    <style>
+        :root { --dark: #2c3e50; --green: #27ae60; --light: #f4f7f6; --blue: #3498db; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 15px; background-color: var(--light); }
+        
+        header { background: var(--dark); color: white; padding: 2rem 1rem; text-align: center; border-radius: 12px; margin-bottom: 20px; }
+        h1 { margin: 0; font-size: 1.8rem; }
+        h2 { text-align: center; color: var(--dark); margin-top: 30px; }
+
+        /* Main Services Grid */
+        .main-services { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .service-card { background: white; padding: 20px; border-radius: 10px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-top: 4px solid var(--dark); font-weight: bold; font-size: 0.95rem; }
+
+        /* Pull-Down Accordion */
+        .accordion-btn { 
+            background: var(--dark); color: white; width: 100%; padding: 18px; 
+            text-align: left; border: none; outline: none; transition: 0.4s; 
+            cursor: pointer; font-size: 1.1rem; font-weight: bold; border-radius: 8px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .accordion-btn:after { content: '\002B'; font-size: 1.5rem; } /* Plus sign */
+        .active:after { content: "\2212"; } /* Minus sign */
+
+        .panel { 
+            padding: 0 15px; background-color: white; max-height: 0; 
+            overflow: hidden; transition: max-height 0.3s ease-out; 
+            border-radius: 0 0 8px 8px; margin-bottom: 20px;
+        }
+
+        /* PC Price List Layout */
+        .pc-item { border-bottom: 1px solid #eee; padding: 15px 0; }
+        .pc-item:last-child { border-bottom: none; }
+        .pc-title { font-weight: bold; font-size: 1.1rem; display: block; }
+        .price-tag { color: var(--green); font-weight: bold; float: right; }
+        .pc-desc { font-size: 0.9rem; color: #666; margin-top: 5px; }
+
+        /* Contact Section */
+        .contact-box { background: white; padding: 25px; border-radius: 12px; text-align: center; border: 2px solid var(--dark); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .contact-box h2 { margin-top: 0; }
+        .contact-box a { color: var(--blue); text-decoration: none; font-weight: bold; font-size: 1.1rem; }
+        
+        footer { text-align: center; margin: 30px 0; color: #888; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Escondido Tech Team</h1>
+    <p>Tech Support & Custom PC Builds</p>
+</header>
+
+<section>
+    <h2>What We Do</h2>
+    <div class="main-services">
+        <div class="service-card">Custom Gaming & Workstation PCs</div>
+        <div class="service-card">Smart Device & Electronic Setup</div>
+        <div class="service-card">Home Office Setup & Construction</div>
+        <div class="service-card">Internet & Connection Upgrades</div>
+    </div>
+</section>
+
+<button class="accordion-btn">Order Custom PCs (Price List)</button>
+<div class="panel">
+    <div class="pc-item">
+        <span class="price-tag">$369</span><span class="pc-title">Entry Tier</span>
+        <p class="pc-desc">Mostly used parts. Runs low-end games and Fortnite.</p>
+    </div>
+    <div class="pc-item">
+        <span class="price-tag">$499</span><span class="pc-title">Standard Tier</span>
+        <p class="pc-desc">Better performance, runs more software and multitasking.</p>
+    </div>
+    <div class="pc-item">
+        <span class="price-tag">$579</span><span class="pc-title">Mid-Tier Gaming</span>
+        <p class="pc-desc">Dedicated GPU. Better performance; runs most older games.</p>
+    </div>
+    <div class="pc-item">
+        <span class="price-tag">$699</span><span class="pc-title">Modern Gaming</span>
+        <p class="pc-desc">Modern parts. Plays all current games.</p>
+    </div>
+    <div class="pc-item">
+        <span class="price-tag">$999</span><span class="pc-title">Performance Plus</span>
+        <p class="pc-desc">Lower high-end. Runs every game at 60 FPS minimum.</p>
+    </div>
+    <div class="pc-item">
+        <span class="price-tag">$1,379</span><span class="pc-title">Enthusiast Tier</span>
+        <p class="pc-desc">High end, but utilizing some previous generation components.</p>
+    </div>
+    <div class="pc-item">
+        <span class="price-tag">$2,299</span><span class="pc-title">Pro Gamer</span>
+        <p class="pc-desc">High-end modern power featuring a 40-series card.</p>
+    </div>
+    <div class="pc-item">
+        <span class="price-tag">$4,899</span><span class="pc-title">The Ultimate Rig</span>
+        <p class="pc-desc">The ultimate gaming rig or professional workstation.</p>
+    </div>
+</div>
+
+<section class="contact-box">
+    <h2>Contact Us</h2>
+    <p>Call or Text: <strong>760-297-6889</strong></p>
+    <p>Email: <a href="mailto:escondidotechteam@gmail.com">escondidotechteam@gmail.com</a></p>
+</section>
+
+<footer>
+    <p>&copy; 2026 Escondido Tech Team</p>
+</footer>
+
+<script>
+    var acc = document.getElementsByClassName("accordion-btn");
+    var i;
+
+    for (i = 0; i < acc.length; i++) {
+      acc[i].addEventListener("click", function() {
+        this.classList.toggle("active");
+        var panel = this.nextElementSibling;
+        if (panel.style.maxHeight) {
+          panel.style.maxHeight = null;
+        } else {
+          panel.style.maxHeight = panel.scrollHeight + "px";
+        } 
+      });
+    }
+</script>
+
+</body>
+</html>
